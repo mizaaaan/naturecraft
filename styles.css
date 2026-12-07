@@ -444,9 +444,8 @@ html[lang="ar"] .h2 {
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(24px, 5vw, 84px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
   padding-block: clamp(32px, 5vw, 72px) clamp(40px, 6vw, 88px);
 }
 .hero h1 {
@@ -518,64 +517,6 @@ html[lang="ar"] .hero h1 {
     opacity: 1;
   }
 }
-.hero-art {
-  position: relative;
-}
-.seal {
-  direction: ltr;
-  unicode-bidi: isolate;
-  position: absolute;
-  z-index: 3;
-  width: clamp(86px, 11vw, 128px);
-  aspect-ratio: 1;
-  inset-block-start: 2%;
-  inset-inline-start: -7%;
-  animation: fade 0.9s 1.4s var(--ease) both;
-}
-.seal svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  animation: spin 48s linear infinite;
-}
-.seal .core {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-.seal .core svg {
-  width: 34%;
-  height: 34%;
-  animation: none;
-  fill: var(--gold);
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.cap {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -34px;
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-@media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-  .seal {
-    inset-inline-start: 2%;
-  }
-  .hero-art {
-    margin-bottom: 22px;
-  }
-}
-
 /* scene (arch window) */
 .scene {
   position: relative;

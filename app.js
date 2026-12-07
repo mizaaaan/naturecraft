@@ -1470,7 +1470,6 @@
       rz = setTimeout(drawVine, 120);
     });
 
-    parallax($("#heroArt"), $("#heroScene"));
     parallax($("#dScene"), $("#dScene"));
 
     $$(".copy").forEach((b) =>
@@ -1550,12 +1549,6 @@
     $("#waTxt").href = "https://wa.me/" + waNum;
     $("#waInfo").hidden = waNum.length < 6;
     $("#emailInfo").hidden = !CONFIG.email;
-    $("#heroSceneIn").innerHTML = buildScene(
-      "majlis",
-      "dusk",
-      "h",
-      L === "ar" ? "فناء مجلس عند الغروب" : "Majlis courtyard at dusk",
-    );
     bind();
     setLang(L, L === "en");
     if (document.fonts && document.fonts.ready)
