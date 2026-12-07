@@ -10,6 +10,7 @@ A small bilingual landscape-design website for Nature Craft in Doha. The project
 | `styles.css`        | Design tokens, shared layout, component styles, responsive rules, and reduced-motion handling.        |
 | `app.js`            | Bilingual copy and site data, garden-scene illustration helpers, section rendering, and interactions. |
 | `media/`            | Local CC0 garden photographs used in the hero and style selector.                                     |
+| `media/work/`       | Nature Craft's own reels (MP4 + poster frame) and posts used in the hero and the Our work section.   |
 | `MEDIA-LICENSES.md` | Photo sources and licensing notes.                                                                    |
 
 ## Page sections
@@ -18,12 +19,13 @@ The matching HTML comments and section IDs make each section easy to find in `in
 
 1. `#top` — hero and introduction
 2. `#services` — service cards
-3. `#styles` — garden-style photo selector and morning / dusk / night controls
-4. `#plants` — plant selector and care facts
-5. `#process` — project timeline
-6. `#year` — seasonal garden calendar
-7. `#plans` — care-plan cards
-8. `#contact` — enquiry form
+3. `#work` — before/after photos, reels and posts
+4. `#styles` — garden-style photo selector and morning / dusk / night controls
+5. `#plants` — plant selector and care facts
+6. `#process` — project timeline
+7. `#year` — seasonal garden calendar
+8. `#plans` — care-plan cards
+9. `#contact` — enquiry form
 
 The site header and footer sit outside `<main>` and have their own labels.
 
@@ -31,6 +33,7 @@ The site header and footer sit outside `<main>` and have their own labels.
 
 - **English and Arabic wording:** edit the `en` and `ar` values in the data groups near the top of `app.js`.
 - **Garden selector photos and alt text:** edit `SCENE_MEDIA` in `app.js`; keep the photo file and its credit in `media/` and `MEDIA-LICENSES.md` in sync.
+- **Reels, posts and before/after photos:** edit the `#work` section and the hero reel in `index.html`; files live in `media/work/`. Each video has a matching `.jpg` poster frame. Videos play muted while on screen, and each has a sound button. Keep new videos short, 720×1280, H.264 with `+faststart` so they start quickly.
 - **Plants and care information:** edit `PLANTS` in `app.js`.
 - **Business phone, email, and WhatsApp:** set the real values in `CONFIG` in `app.js` before launch. Contact rows stay hidden while blank. The green **Prepare my enquiry** button opens WhatsApp straight away with the enquiry addressed to the configured business number (the customer still taps Send in WhatsApp); the confirmation panel below the form keeps a **Send via WhatsApp** button in case the browser blocks the new tab. With no number set, otherwise it opens WhatsApp's recipient picker with the enquiry text ready. Use the international country code without `+` or spaces for WhatsApp (for example, `974...`). The WhatsApp number also shows as its own row in the contact section.
 - **Social links (Facebook, Instagram, TikTok, WhatsApp):** edit the `social` lists in the contact section and footer of `index.html`. Their icons are the `ic-*` symbols at the top of `index.html` (from Simple Icons, CC0).

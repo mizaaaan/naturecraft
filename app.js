@@ -567,7 +567,7 @@
      keep placeholder contact details off the page. */
   const CONFIG = {
     whatsapp: "97430916308",
-    phone: "+974 50428240",
+    phone: "+974 3091 6308",
     email: "",
   };
   let L = "en";
@@ -598,12 +598,52 @@
   /* Services cards. */
   const SERVICES = [
     {
+      t: { en: "Grass for sale", ar: "بيع العشب الطبيعي" },
+      d: {
+        en: "Fresh natural grass turf, delivered in rolls and laid on prepared soil for an even, green lawn from day one.",
+        ar: "عشب طبيعي طازج يُورَّد على شكل لفائف ويُفرد على تربة مجهزة لعشب أخضر متساوٍ من اليوم الأول.",
+      },
+      icon: '<path d="M7 41h34M13 41c0-9 2-15 4-19M21 41c0-11 0-19 2-27M29 41c0-9 2-15 6-19M38 41c-1-5-1-9-3-13"/>',
+    },
+    {
+      t: { en: "Garden maintenance", ar: "صيانة الحدائق" },
+      d: {
+        en: "Scheduled mowing, hedge trimming, flower beds, feeding and pest control, so the garden stays green all year.",
+        ar: "قص العشب وتشذيب الأسيجة والعناية بأحواض الزهور والتسميد ومكافحة الآفات بجدول منتظم، لتبقى الحديقة خضراء طوال العام.",
+      },
+      icon: '<circle cx="13" cy="35" r="5"/><circle cx="25" cy="39" r="5"/><path d="M17 31L39 9M22 35l18-15"/>',
+    },
+    {
       t: { en: "Landscape design", ar: "تصميم المناظر الطبيعية" },
       d: {
         en: "Site plan, planting plan and 3D views, drawn for your plot, your sun and your water supply.",
         ar: "مخطط الموقع وخطة الزراعة ومناظر ثلاثية الأبعاد، مرسومة لأرضك وشمسك ومصدر مياهك.",
       },
       icon: '<rect x="9" y="10" width="30" height="28"/><path d="M9 24h30M24 10v28"/><circle cx="31" cy="31" r="4"/><path d="M14 16h6M14 30h6"/>',
+    },
+    {
+      t: { en: "Irrigation systems", ar: "أنظمة الري" },
+      d: {
+        en: "Pop-up sprinklers for lawns and drip lines for beds, on zoned timers that water at dawn and cut waste.",
+        ar: "رشاشات منبثقة للعشب وخطوط تنقيط للأحواض، بمؤقتات مقسمة تسقي عند الفجر وتقلل الهدر.",
+      },
+      icon: '<path d="M24 7c7 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11 11-20z"/><path d="M18 29a6 6 0 0 0 6 6"/>',
+    },
+    {
+      t: { en: "Planting and palms", ar: "الزراعة والنخيل" },
+      d: {
+        en: "Date palms, ghaf and sidr, flowering climbers, petunias and hardy shrubs chosen for Gulf heat and salt air.",
+        ar: "نخيل وغاف وسدر ومتسلقات مزهرة وبتونيا وشجيرات تتحمل حرارة الخليج وهواء البحر المالح.",
+      },
+      icon: '<path d="M24 43V23"/><path d="M24 23c-4-8-12-9-17-4M24 23c4-8 12-9 17-4M24 23c-7-3-11 1-13 8M24 23c7-3 11 1 13 8M24 23V9"/>',
+    },
+    {
+      t: { en: "Garden lighting", ar: "إضاءة الحدائق" },
+      d: {
+        en: "Path lights, wall washers and uplights on palms, for villa gardens that look as good after sunset.",
+        ar: "إضاءة للممرات والجدران وإضاءة علوية للنخيل، لحدائق فلل تبدو جميلة بعد الغروب أيضاً.",
+      },
+      icon: '<path d="M24 5v7M18 12h12l3 7H15zM15 19h18v15H15zM18 34h12l-2 7H20zM20 19v15M28 19v15"/>',
     },
     {
       t: { en: "Courtyard and majlis gardens", ar: "حدائق الأفنية والمجالس" },
@@ -614,52 +654,12 @@
       icon: '<path d="M12 41V24c0-8 6-14 12-19 6 5 12 11 12 19v17z"/><path d="M12 30h24M12 36h24M18 24v17M24 18v23M30 24v17"/>',
     },
     {
-      t: { en: "Planting and palms", ar: "الزراعة والنخيل" },
-      d: {
-        en: "Date palms, ghaf and sidr, flowering climbers and hardy shrubs chosen for Gulf heat and salt air.",
-        ar: "نخيل وغاف وسدر ومتسلقات مزهرة وشجيرات تتحمل حرارة الخليج وهواء البحر المالح.",
-      },
-      icon: '<path d="M24 43V23"/><path d="M24 23c-4-8-12-9-17-4M24 23c4-8 12-9 17-4M24 23c-7-3-11 1-13 8M24 23c7-3 11 1 13 8M24 23V9"/>',
-    },
-    {
-      t: { en: "Smart irrigation", ar: "الري الذكي" },
-      d: {
-        en: "Drip lines, zoned timers and soil sensors that water at dawn and cut waste.",
-        ar: "خطوط تنقيط ومؤقتات مقسمة ومستشعرات تربة تسقي عند الفجر وتقلل الهدر.",
-      },
-      icon: '<path d="M24 7c7 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11 11-20z"/><path d="M18 29a6 6 0 0 0 6 6"/>',
-    },
-    {
-      t: { en: "Lawns and turf", ar: "المسطحات الخضراء" },
-      d: {
-        en: "Natural grass suited to Doha, or premium artificial turf for low-maintenance play areas.",
-        ar: "عشب طبيعي يناسب الدوحة أو عشب صناعي فاخر لمساحات اللعب قليلة الصيانة.",
-      },
-      icon: '<path d="M7 41h34M13 41c0-9 2-15 4-19M21 41c0-11 0-19 2-27M29 41c0-9 2-15 6-19M38 41c-1-5-1-9-3-13"/>',
-    },
-    {
-      t: { en: "Water features", ar: "المسطحات المائية" },
-      d: {
-        en: "Fountains, wall cascades and reflecting pools on recirculating pumps.",
-        ar: "نوافير وشلالات جدارية وأحواض عاكسة بمضخات تدوير.",
-      },
-      icon: '<path d="M9 39h30M13 39c0-5 4-8 11-8s11 3 11 8M24 31V17M24 17c-4 0-7 3-8 8M24 17c4 0 7 3 8 8M24 9v4"/>',
-    },
-    {
       t: { en: "Hardscape and shade", ar: "الأرضيات والمظلات" },
       d: {
         en: "Stone paving, pergolas, shade sails and boundary walls built for sun and salt.",
         ar: "رصف حجري وبرغولات ومظلات وأسوار تتحمل الشمس والملوحة.",
       },
       icon: '<path d="M9 41V17M39 41V17M6 17h36M6 23h36M14 11v6M22 11v6M30 11v6M38 11v6"/>',
-    },
-    {
-      t: { en: "Maintenance and lighting", ar: "الصيانة والإضاءة" },
-      d: {
-        en: "Scheduled pruning, feeding and pest control, plus low-voltage lighting for the evening.",
-        ar: "تقليم وتسميد ومكافحة آفات بجدول منتظم، مع إضاءة منخفضة الجهد للمساء.",
-      },
-      icon: '<path d="M24 5v7M18 12h12l3 7H15zM15 19h18v15H15zM18 34h12l-2 7H20zM20 19v15M28 19v15"/>',
     },
   ];
 
@@ -1262,9 +1262,91 @@
       (t, i) => `<span class="ln" style="--i:${i}"><span>${t}</span></span>`,
     ).join("");
   }
+  /* Reels: play muted while on screen, one sound toggle per video. */
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function labelReels() {
+    $$("video.reel-v").forEach((v) => {
+      if (v.dataset.enLabel === undefined)
+        v.dataset.enLabel = v.getAttribute("aria-label");
+      v.setAttribute(
+        "aria-label",
+        L === "ar" ? v.dataset.arLabel : v.dataset.enLabel,
+      );
+    });
+    $$(".snd").forEach((b) => {
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute(
+        "aria-label",
+        L === "ar"
+          ? on
+            ? "كتم الصوت"
+            : "تشغيل الصوت"
+          : on
+            ? "Mute sound"
+            : "Turn sound on",
+      );
+    });
+    $$(".reels-btn").forEach((b) =>
+      b.setAttribute(
+        "aria-label",
+        b.dataset.dir === "1"
+          ? L === "ar"
+            ? "التالي"
+            : "Next"
+          : L === "ar"
+            ? "السابق"
+            : "Previous",
+      ),
+    );
+  }
+  function bindReels() {
+    const vids = $$("video.reel-v");
+    const play = (v) => {
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    if (REDUCED) {
+      vids.forEach((v) => (v.controls = true));
+    } else if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) play(e.target);
+            else e.target.pause();
+          }),
+        { threshold: 0.5 },
+      );
+      vids.forEach((v) => io.observe(v));
+    } else vids.forEach(play);
+    $$(".snd").forEach((b) => {
+      const v = b.parentElement.querySelector("video");
+      b.addEventListener("click", () => {
+        const on = v.muted;
+        vids.forEach((o) => {
+          if (o !== v) o.muted = true;
+        });
+        $$(".snd").forEach((o) => o.setAttribute("aria-pressed", "false"));
+        v.muted = !on;
+        b.setAttribute("aria-pressed", String(on));
+        if (on) play(v);
+        labelReels();
+      });
+    });
+    const strip = $("#reels");
+    $$(".reels-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        const tile = strip.querySelector(".tile");
+        const step = tile ? tile.getBoundingClientRect().width + 16 : 300;
+        const dir = +b.dataset.dir * (L === "ar" ? -1 : 1);
+        strip.scrollBy({ left: dir * step, behavior: "smooth" });
+      }),
+    );
+  }
+
   function renderAll() {
     renderMarq();
     renderServices();
+    labelReels();
     renderDesignerUI();
     drawDesigner(false);
     renderDock();
@@ -1547,9 +1629,11 @@
       ? "+" + waNum.slice(0, 3) + " " + waNum.slice(3)
       : "";
     $("#waTxt").href = "https://wa.me/" + waNum;
-    $("#waInfo").hidden = waNum.length < 6;
+    $("#waInfo").hidden =
+      waNum.length < 6 || waNum === CONFIG.phone.replace(/\D/g, "");
     $("#emailInfo").hidden = !CONFIG.email;
     bind();
+    bindReels();
     setLang(L, L === "en");
     if (document.fonts && document.fonts.ready)
       document.fonts.ready.then(drawVine);
