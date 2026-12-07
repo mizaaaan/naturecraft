@@ -126,6 +126,17 @@
     <main id="main">
       <!-- SECTION: HERO / INTRO -->
       <section class="hero" id="top">
+        <video
+          class="hero-bg reel-v"
+          src="media/work/hero-loop.mp4"
+          poster="media/work/hero-loop.jpg"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
         <svg class="hero-pattern" aria-hidden="true">
           <defs>
             <pattern
@@ -194,27 +205,6 @@
                 </li>
               </ul>
             </div>
-            <figure class="hero-reel">
-              <video
-                class="reel-v"
-                src="media/work/reel-villa-garden.mp4"
-                poster="media/work/reel-villa-garden.jpg"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="Villa garden in Doha at dusk: lawn, sprinklers and garden lighting"
-                data-ar-label="حديقة فيلا في الدوحة عند الغروب: عشب ورشاشات وإضاءة"
-              ></video>
-              <button class="snd" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 9v6h4l5 4V5L7 9z" /><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="snd-off" d="M16 9l6 6M22 9l-6 6" />
-                  </svg>
-                </button>
-              <figcaption data-ar="حديقة فيلا فاخرة، الدوحة">
-                Luxury villa garden, Doha
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -246,7 +236,7 @@
         </div>
       </section>
 
-      <!-- SECTION: OUR WORK (before/after, reels and posts) -->
+      <!-- SECTION: OUR WORK (showreel, before/after, photo gallery) -->
       <section class="band band-dark" id="work">
         <div class="wrap">
           <div class="sec-head">
@@ -255,21 +245,35 @@
             </h2>
             <p
               class="lead"
-              data-ar="عشب طبيعي طازج نورّده ونركّبه، وحدائق نحافظ على جمالها، ورشاشات تعمل مع الفجر. هذه بعض أعمالنا الأخيرة ومقاطع من فريق نيتشر كرافت."
+              data-ar="عشب طبيعي طازج نورّده ونركّبه، وحدائق نحافظ على جمالها، ورشاشات تعمل مع الفجر. شاهد عرض أعمالنا في ٣٠ ثانية."
             >
               Fresh grass supplied and laid, gardens kept in shape, sprinklers
-              running at dawn. Here are some recent jobs and reels from the
-              Nature Craft team.
+              running at dawn. Watch our 30-second showreel.
             </p>
           </div>
+
+          <figure class="showreel">
+            <video
+              class="reel-v"
+              src="media/work/showreel.mp4"
+              poster="media/work/showreel.jpg"
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-label="Nature Craft showreel, 30 seconds: before and after a lawn, grass supply and laying, irrigation and garden maintenance in Doha"
+              data-ar-label="عرض أعمال نيتشر كرافت، ٣٠ ثانية: قبل وبعد العشب، وتوريد العشب وتركيبه، والري وصيانة الحدائق في الدوحة"
+            ></video>
+          </figure>
 
           <div class="ba">
             <figure class="ba-item">
               <img
-                src="media/work/before-yard.jpg"
-                alt="Before: a patchy, half-bare lawn with dry soil and a flower bed along the path"
-                width="900"
-                height="1125"
+                src="media/work/before-lawn.jpg"
+                alt="Before: a patchy, half-bare lawn with dry soil"
+                width="1080"
+                height="608"
                 loading="lazy"
                 decoding="async"
               />
@@ -284,8 +288,8 @@
               <img
                 src="media/work/after-lawn.jpg"
                 alt="After: a thick, even green lawn with young trees staked along the wall"
-                width="900"
-                height="1125"
+                width="1080"
+                height="608"
                 loading="lazy"
                 decoding="async"
               />
@@ -298,155 +302,53 @@
             </figure>
           </div>
 
-          <div class="reels-head">
-            <h3 data-ar="مقاطع ومنشورات">Reels and posts</h3>
-            <div class="reels-nav">
-              <button
-                class="reels-btn"
-                type="button"
-                data-dir="-1"
-                aria-label="Previous"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M15 5l-7 7 7 7" />
-                </svg>
-              </button>
-              <button
-                class="reels-btn"
-                type="button"
-                data-dir="1"
-                aria-label="Next"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <ul class="reels" id="reels">
-            <li class="tile">
-              <video
-                class="reel-v"
-                src="media/work/reel-yard-transformation.mp4"
-                poster="media/work/reel-yard-transformation.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Yard transformation: a bare, dusty yard becomes a green lawn with flower beds and sprinklers"
-                data-ar-label="تحويل فناء ترابي إلى عشب أخضر مع أحواض زهور ورشاشات"
-              ></video>
-              <button class="snd" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 9v6h4l5 4V5L7 9z" /><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="snd-off" d="M16 9l6 6M22 9l-6 6" />
-                  </svg>
-                </button>
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="فيديو">Reel</span
-                ><span data-ar="من فناء ترابي إلى حديقة خضراء">Bare yard to green garden</span>
-              </p>
-            </li>
-            <li class="tile">
+          <h3 class="gal-head" data-ar="من مواقع العمل">From our job sites</h3>
+          <div class="gal">
+            <figure class="gal-item">
               <img
-                src="media/work/post-grass-laying.jpg"
+                src="media/work/grass-laying.jpg"
                 alt="Nature Craft team laying rolls of fresh natural grass beside a stack of turf on a pallet"
-                width="720"
-                height="1290"
+                width="1116"
+                height="628"
                 loading="lazy"
                 decoding="async"
               />
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="منشور">Post</span
-                ><span data-ar="بيع وتوريد عشب طبيعي فاخر">Premium grass selling</span>
-              </p>
-            </li>
-            <li class="tile">
-              <video
-                class="reel-v"
-                src="media/work/reel-grass-turf.mp4"
-                poster="media/work/reel-grass-turf.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Grass turf being rolled out by hand, then a finished lawn with sprinklers running"
-                data-ar-label="فرد لفائف العشب يدوياً، ثم عشب مكتمل والرشاشات تعمل"
-              ></video>
-              <button class="snd" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 9v6h4l5 4V5L7 9z" /><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="snd-off" d="M16 9l6 6M22 9l-6 6" />
-                  </svg>
-                </button>
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="فيديو">Reel</span
-                ><span data-ar="عشب طبيعي طازج">Fresh natural grass turf</span>
-              </p>
-            </li>
-            <li class="tile">
+              <figcaption data-ar="توريد العشب وتركيبه">Grass supply and laying</figcaption>
+            </figure>
+            <figure class="gal-item">
               <img
-                src="media/work/post-grass-supply.jpg"
-                alt="A gardener laying turf rolls across a villa garden in Doha"
-                width="720"
-                height="1290"
+                src="media/work/grass-supply.jpg"
+                alt="A gardener laying turf rolls across a villa garden lawn in Doha"
+                width="1116"
+                height="628"
                 loading="lazy"
                 decoding="async"
               />
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="منشور">Post</span
-                ><span data-ar="بيع وتوريد العشب الطبيعي">Your source for lush green grass</span>
-              </p>
-            </li>
-            <li class="tile">
-              <video
-                class="reel-v"
-                src="media/work/reel-grass-maintenance.mp4"
-                poster="media/work/reel-grass-maintenance.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Close-up of fresh grass, then a maintained villa garden with sprinklers in Doha"
-                data-ar-label="لقطة قريبة لعشب طازج، ثم حديقة فيلا مُعتنى بها والرشاشات تعمل في الدوحة"
-              ></video>
-              <button class="snd" type="button" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 9v6h4l5 4V5L7 9z" /><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="snd-off" d="M16 9l6 6M22 9l-6 6" />
-                  </svg>
-                </button>
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="فيديو">Reel</span
-                ><span data-ar="بيع العشب وصيانة الحدائق">Grass for sale and garden maintenance</span>
-              </p>
-            </li>
-            <li class="tile">
+              <figcaption data-ar="بيع العشب الطبيعي الطازج">Fresh natural grass for sale</figcaption>
+            </figure>
+            <figure class="gal-item">
               <img
-                src="media/work/post-maintenance-flowers.jpg"
-                alt="A gardener trimming a bed of petunias while a colleague prunes a hedge, with a mower on the lawn"
-                width="720"
-                height="1290"
+                src="media/work/maintenance-flowers.jpg"
+                alt="A gardener tending a bed of petunias while a colleague trims a hedge, with a mower on the lawn"
+                width="1116"
+                height="628"
                 loading="lazy"
                 decoding="async"
               />
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="منشور">Post</span
-                ><span data-ar="خدمة صيانة الحدائق في الدوحة">Your garden deserves expert care</span>
-              </p>
-            </li>
-            <li class="tile">
+              <figcaption data-ar="أحواض الزهور والأسيجة">Flower beds and hedges</figcaption>
+            </figure>
+            <figure class="gal-item">
               <img
-                src="media/work/post-maintenance-team.jpg"
+                src="media/work/maintenance-team.jpg"
                 alt="Two Nature Craft gardeners in uniform trimming hedges and tending flower beds beside a lawn"
-                width="720"
-                height="1290"
+                width="1116"
+                height="628"
                 loading="lazy"
                 decoding="async"
               />
-              <p class="tile-cap">
-                <span class="tile-kind" data-ar="منشور">Post</span
-                ><span data-ar="صيانة الحدائق، الدوحة">Garden maintenance, Doha</span>
-              </p>
-            </li>
-          </ul>
+              <figcaption data-ar="صيانة الحدائق طوال العام">Year-round garden maintenance</figcaption>
+            </figure>
+          </div>
           <p class="work-more">
             <span data-ar="المزيد من أعمالنا على">More of our work on</span>
             <a
