@@ -1504,14 +1504,23 @@
         (whatsapp.length >= 6 ? whatsapp : "") +
         "?text=" +
         encodeURIComponent(msg);
+      /* Open WhatsApp straight away with the enquiry. The panel below stays
+         as a fallback in case the browser blocked the new tab. */
+      const win = window.open(waLink.href, "_blank");
+      if (win) win.opener = null;
+      const toBiz = whatsapp.length >= 6;
       $("#sentHelp").textContent =
         L === "ar"
-          ? whatsapp.length >= 6
-            ? "سيُفتح واتساب والرسالة موجّهة إلى نيتشر كرافت. راجعها ثم اضغط إرسال."
-            : "سيُفتح واتساب والرسالة جاهزة. اختر جهة اتصال نيتشر كرافت، وراجع الرسالة ثم اضغط إرسال."
-          : whatsapp.length >= 6
-            ? "WhatsApp will open with the enquiry addressed to Nature Craft. Review it and tap Send."
-            : "WhatsApp will open with your enquiry ready. Choose the Nature Craft recipient, review the message, then tap Send.";
+          ? win
+            ? toBiz
+              ? "فُتح واتساب والرسالة موجّهة إلى نيتشر كرافت. اضغط إرسال في واتساب. إذا لم يُفتح، اضغط «أرسل عبر واتساب» أدناه."
+              : "فُتح واتساب والرسالة جاهزة. اختر جهة اتصال نيتشر كرافت ثم اضغط إرسال. إذا لم يُفتح، اضغط «أرسل عبر واتساب» أدناه."
+            : "لم يُفتح واتساب تلقائياً. اضغط «أرسل عبر واتساب» أدناه، ثم اضغط إرسال."
+          : win
+            ? toBiz
+              ? "WhatsApp opened with your enquiry addressed to Nature Craft. Tap Send in WhatsApp. If it did not open, tap Send via WhatsApp below."
+              : "WhatsApp opened with your enquiry ready. Choose the Nature Craft recipient, then tap Send. If it did not open, tap Send via WhatsApp below."
+            : "WhatsApp did not open automatically. Tap Send via WhatsApp below, then tap Send.";
       form.hidden = true;
       sent.hidden = false;
       sent.scrollIntoView({ block: "nearest", behavior: "smooth" });

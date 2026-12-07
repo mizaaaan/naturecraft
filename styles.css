@@ -240,6 +240,23 @@ html[lang="ar"] .h2 {
 .btn-dark:focus-visible {
   outline-color: var(--gold-bright);
 }
+/* WhatsApp button: brand green with dark text for contrast */
+.btn-wa {
+  background: #25d366;
+  color: var(--night);
+}
+.btn-wa:hover {
+  background: #4be083;
+}
+.btn-wa:focus-visible {
+  outline-color: var(--night);
+}
+.btn-wa svg {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  fill: currentColor;
+}
 .btn-sm {
   padding: 0.8em 1.7em;
   font-size: 0.88rem;
