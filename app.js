@@ -1262,10 +1262,12 @@
       (t, i) => `<span class="ln" style="--i:${i}"><span>${t}</span></span>`,
     ).join("");
   }
-  /* Reels: play muted while on screen, one sound toggle per video. */
+  /* Videos (hero background and showreel): play muted only while on
+     screen. A video the visitor paused stays paused. Reduced-motion
+     visitors get the poster frame and the showreel's own controls. */
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function labelReels() {
-    $$("video.reel-v").forEach((v) => {
+    $$("video.reel-v[data-ar-label]").forEach((v) => {
       if (v.dataset.enLabel === undefined)
         v.dataset.enLabel = v.getAttribute("aria-label");
       v.setAttribute(
@@ -1273,74 +1275,42 @@
         L === "ar" ? v.dataset.arLabel : v.dataset.enLabel,
       );
     });
-    $$(".snd").forEach((b) => {
-      const on = b.getAttribute("aria-pressed") === "true";
-      b.setAttribute(
-        "aria-label",
-        L === "ar"
-          ? on
-            ? "كتم الصوت"
-            : "تشغيل الصوت"
-          : on
-            ? "Mute sound"
-            : "Turn sound on",
-      );
-    });
-    $$(".reels-btn").forEach((b) =>
-      b.setAttribute(
-        "aria-label",
-        b.dataset.dir === "1"
-          ? L === "ar"
-            ? "التالي"
-            : "Next"
-          : L === "ar"
-            ? "السابق"
-            : "Previous",
-      ),
-    );
   }
   function bindReels() {
     const vids = $$("video.reel-v");
+    if (REDUCED) {
+      vids.forEach((v) => {
+        v.removeAttribute("autoplay");
+        v.pause();
+      });
+      return;
+    }
     const play = (v) => {
+      if (v.dataset.userPaused) return;
       const p = v.play();
       if (p && p.catch) p.catch(() => {});
     };
-    if (REDUCED) {
-      vids.forEach((v) => (v.controls = true));
-    } else if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (es) =>
-          es.forEach((e) => {
-            if (e.isIntersecting) play(e.target);
-            else e.target.pause();
-          }),
-        { threshold: 0.5 },
-      );
-      vids.forEach((v) => io.observe(v));
-    } else vids.forEach(play);
-    $$(".snd").forEach((b) => {
-      const v = b.parentElement.querySelector("video");
-      b.addEventListener("click", () => {
-        const on = v.muted;
-        vids.forEach((o) => {
-          if (o !== v) o.muted = true;
-        });
-        $$(".snd").forEach((o) => o.setAttribute("aria-pressed", "false"));
-        v.muted = !on;
-        b.setAttribute("aria-pressed", String(on));
-        if (on) play(v);
-        labelReels();
+    vids.forEach((v) => {
+      v.addEventListener("pause", () => {
+        if (v.autoPausing) v.autoPausing = false;
+        else v.dataset.userPaused = "1";
       });
+      v.addEventListener("play", () => delete v.dataset.userPaused);
     });
-    const strip = $("#reels");
-    $$(".reels-btn").forEach((b) =>
-      b.addEventListener("click", () => {
-        const tile = strip.querySelector(".tile");
-        const step = tile ? tile.getBoundingClientRect().width + 16 : 300;
-        const dir = +b.dataset.dir * (L === "ar" ? -1 : 1);
-        strip.scrollBy({ left: dir * step, behavior: "smooth" });
-      }),
+    if (!("IntersectionObserver" in window)) return vids.forEach(play);
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          const v = e.target;
+          if (e.isIntersecting) play(v);
+          else if (!v.paused) {
+            v.autoPausing = true;
+            v.pause();
+          }
+        }),
+      { threshold: 0.35 },
     );
+    vids.forEach((v) => io.observe(v));
   }
 
   function renderAll() {
