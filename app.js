@@ -566,7 +566,7 @@
   /* Add the real business contact channels here before launch. Blank values
      keep placeholder contact details off the page. */
   const CONFIG = {
-    whatsapp: "97450428240",
+    whatsapp: "97430916308",
     phone: "+974 50428240",
     email: "",
   };
@@ -1534,6 +1534,12 @@
     $("#phoneTxt").textContent = CONFIG.phone;
     $("#mailTxt").textContent = CONFIG.email;
     $("#phoneInfo").hidden = !CONFIG.phone;
+    const waNum = CONFIG.whatsapp.replace(/\D/g, "");
+    $("#waTxt").textContent = waNum
+      ? "+" + waNum.slice(0, 3) + " " + waNum.slice(3)
+      : "";
+    $("#waTxt").href = "https://wa.me/" + waNum;
+    $("#waInfo").hidden = waNum.length < 6;
     $("#emailInfo").hidden = !CONFIG.email;
     $("#heroSceneIn").innerHTML = buildScene(
       "majlis",

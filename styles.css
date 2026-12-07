@@ -1520,6 +1520,50 @@ html[lang="ar"] .plan h3 {
   background: var(--ink);
   color: var(--gold-bright);
 }
+.cinfo dd a {
+  color: inherit;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+/* social links (contact section and footer) */
+.social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.social svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: currentColor;
+}
+.social-light a {
+  border: 1px solid var(--line-l);
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.social-light a:hover,
+.social-light a:focus-visible {
+  background: var(--ink);
+  color: var(--gold-bright);
+}
+.social-foot {
+  flex-direction: column;
+  gap: 0;
+}
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -1656,7 +1700,7 @@ html[lang="ar"] .foot-big {
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 0.8fr));
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr));
   gap: 32px;
   margin-top: clamp(24px, 4vw, 48px);
 }
